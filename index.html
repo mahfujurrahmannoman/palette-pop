@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f4">
+  <title>Palette Pop | Landscape color palettes</title>
+  <meta name="description" content="Shuffle landscape colors, preview them in a scene, and copy hex codes or CSS variables for your next design.">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/palette.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><img src="/mark.svg" width="42" height="42" alt="">Palette Pop</div>
+      <button id="share" type="button" class="bordered" aria-label="Copy share link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13 4-4M9 6l2-2a6 6 0 0 1 9 8l-4 4a6 6 0 0 1-8-1M15 18l-2 2a6 6 0 0 1-9-8l4-4a6 6 0 0 1 8 1"/></svg>
+        Copy link
+      </button>
+    </header>
+    <section class="art" aria-label="Live illustration of this palette">
+      <svg class="land" viewBox="0 0 1200 490" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sun setting over a river winding between mountain ridges">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="100%">
+            <stop stop-color="var(--c1)"/><stop offset=".66" stop-color="var(--c0)"/>
+          </linearGradient>
+          <linearGradient id="stream" x2="0.3" y2="1">
+            <stop stop-color="var(--c0)"/><stop offset="1" stop-color="var(--c1)"/>
+          </linearGradient>
+          <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".64" fill="var(--c4)" opacity=".31"/></pattern>
+          <path id="pine" d="M0 0 -2-23 -17-21 -11-28 -24-27 -12-41 -20-40 -9-57 -15-56 -7-72 -10-70 0-97 10-70 7-72 15-56 9-57 20-40 12-41 24-27 11-28 17-21 2-23 2 0Z"/>
+        </defs>
+        <rect width="1200" height="490" fill="url(#sky)"/>
+        <g fill="var(--c0)">
+          <circle opacity=".25" cx="684" cy="164" r="144"/>
+          <circle opacity=".24" cx="684" cy="164" r="118"/>
+          <circle cx="684" cy="164" r="88"/>
+          <path opacity=".7" d="M138 113q34-16 54-17 14-21 49-15 13 3 28 14 31-3 82 18ZM805 155q30-12 70-11 27-39 60-12 32-6 79 23Z"/>
+        </g>
+        <g fill="none" stroke="var(--c4)" stroke-width="4.5" stroke-linecap="round">
+          <path d="M378 117q18-4 26 9 6-15 23-17m3-34q21-3 30 13 5-16 23-19m-10 67q11-3 19 7 5-10 15-12"/>
+        </g>
+        <path fill="var(--c2)" d="M0 166 121 197 258 139 401 225 519 182 617 231 754 203 797 211 945 158 1080 182 1200 128V490H0Z"/>
+        <path fill="var(--c3)" d="M0 183Q94 114 270 213T631 275L797 257Q922 179 1048 221L1200 184V490H0Z"/>
+        <path fill="var(--c2)" d="M0 220Q184 211 306 261T560 296L721 262Q844 241 928 263L1200 211V490H0Z"/>
+        <path fill="url(#stream)" d="M429 277Q829 272 931 280L976 321 859 356Q722 382 912 490H168Q265 398 576 351T429 277"/>
+        <path fill="var(--c0)" opacity=".78" d="M566 287h191l-83 5zm41 21 199-1-79 5zm-143 68 232-7-96 8zm-80 24 159-5-73 9z"/>
+        <path fill="var(--c3)" d="M0 219Q356 341 546 310C742 277 831 315 636 329Q209 372 196 490H0ZM1200 218Q1051 253 922 288L736 329Q548 360 723 387L1200 449Z"/>
+        <path fill="var(--c4)" d="M1200 268Q1117 284 1013 321C840 382 352 378 572 437L739 490H1200ZM0 282Q259 369 496 348 234 396 259 490H0Z"/>
+        <g id="trees" fill="var(--c4)"></g>
+        <rect width="1200" height="490" fill="url(#dots)"/>
+      </svg>
+    </section>
+    <section class="tools" aria-label="Palette controls">
+      <div><span class="eyebrow" id="counter">PALETTE 01</span><h1 id="name" aria-live="polite">Mango Dusk</h1></div>
+      <div class="controls">
+        <button id="previous" class="bordered" aria-label="Previous palette" title="Previous palette" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a7 7 0 0 1 0 14h-3M9 3 3 9l6 6"/></svg></button>
+        <button id="shuffle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h4m-4-4 4 4-4 4M3 18h3q3 0 5-4m2-5q2-3 5-3h4m-4-4 4 4-4 4"/></svg>Shuffle</button>
+      </div>
+    </section>
+    <div id="colors" role="group" aria-label="Copy a hex color"></div>
+    <footer><span>Tap a color to copy its hex code.</span><button id="css" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 2 12l5 5M17 7l5 5-5 5M14 3l-4 18"/></svg>Copy CSS</button></footer>
+    <output id="toast" role="status"></output>
+    <dialog><form method="dialog"><strong>Copy this text</strong><textarea readonly aria-label="Text to copy"></textarea><button>Close</button></form></dialog>
+  </main>
+</body>
+</html>
